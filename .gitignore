@@ -1,5 +1,7 @@
 # 仓库根 LLM / 网关密钥（见 .env.example）
 .env
+.env.*
+!.env.example
 
 __pycache__/
 *.py[cod]
@@ -15,6 +17,10 @@ FeedbackPortal/.env
 FeedbackPortal_Lite/.env
 FeedbackPortal_Lite/instance/
 FeedbackPortal_Skeleton/.env
+FeedbackPortal_Skeleton/instance/
+
+# runner / 生图步骤写入的 JPEG 横幅（仓库内默认提交 .svg）
+**/static/img/banners/feedback-banner.jpg
 
 # Jupyter
 .ipynb_checkpoints/
@@ -30,3 +36,9 @@ llm_builder/config.json
 .pytest_cache/
 *.egg-info/
 *.db
+
+# IDE / 系统
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
