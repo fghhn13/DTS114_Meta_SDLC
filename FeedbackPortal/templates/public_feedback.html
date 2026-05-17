@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>业务反馈 — 问卷</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    /* 感谢层：全屏半透明遮罩 + 居中卡片 */
+    #thankYouOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(33, 37, 41, 0.5);
+      padding: 1rem;
+    }
+    #thankYouOverlay.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <div id="mainContent" class="container py-4" style="max-width: 720px;">
+    <h1 class="h3 mb-2">反馈填写</h1>
+    <p class="text-muted small mb-4">门户一 · 步骤 2/2：请完成下列标准题型（与后台统计字段一一对应）。</p>
+
+    <div id="fbAlert" class="alert d-none" role="alert"></div>
+
+    <form id="feedbackForm" novalidate>
+      <!-- 单选模块 A：是/否 -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">单选模块 A</div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">您是否愿意接受后续回访？</p>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="radio_a" id="ra_yes" value="1" required>
+            <label class="form-check-label" for="ra_yes">是</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="radio_a" id="ra_no" value="0" required>
+            <label class="form-check-label" for="ra_no">否</label>
+          </div>
+          <div class="invalid-feedback d-block">请选择一个选项。</div>
+        </div>
+      </div>
+
+      <!-- 单选模块 B：4 选项 -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">单选模块 B</div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">您对本次服务整体满意度？</p>
+          <div class="form-check"><input class="form-check-input" type="radio" name="radio_b" id="rb0" value="0" required>
+            <label class="form-check-label" for="rb0">非常不满意</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="radio_b" id="rb1" value="1" required>
+            <label class="form-check-label" for="rb1">不满意</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="radio_b" id="rb2" value="2" required>
+            <label class="form-check-label" for="rb2">满意</label></div>
+          <div class="form-check"><input class="form-check-input" type="radio" name="radio_b" id="rb3" value="3" required>
+            <label class="form-check-label" for="rb3">非常满意</label></div>
+          <div class="invalid-feedback d-block">请选择一个选项。</div>
+        </div>
+      </div>
+
+      <!-- 多选模块 -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">多选模块</div>
+        <div class="card-body">
+          <p class="small text-muted mb-2">您更关注哪些方面？（可多选）</p>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="multi" id="m0" value="0">
+            <label class="form-check-label" for="m0">关注点 A</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="multi" id="m1" value="1">
+            <label class="form-check-label" for="m1">关注点 B</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="multi" id="m2" value="2">
+            <label class="form-check-label" for="m2">关注点 C</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="multi" id="m3" value="3">
+            <label class="form-check-label" for="m3">关注点 D</label></div>
+          <div class="form-check"><input class="form-check-input" type="checkbox" name="multi" id="m4" value="4">
+            <label class="form-check-label" for="m4">关注点 E</label></div>
+        </div>
+      </div>
+
+      <!-- 文本反馈 -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-header bg-white fw-semibold">文本反馈模块</div>
+        <div class="card-body">
+          <label for="text_body" class="form-label">其它意见或建议</label>
+          <textarea class="form-control" id="text_body" name="text_body" rows="5" required minlength="4"
+                    placeholder="请至少输入 4 个字符"></textarea>
+          <div class="invalid-feedback">请输入不少于 4 个字符的文本反馈。</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 mb-2" id="btnFb">提交反馈</button>
+      <a href="/" class="btn btn-outline-secondary w-100">返回首页</a>
+    </form>
+  </div>
+
+  <!-- 提交成功：页面中部感谢提示，倒计时后回到个人信息页（服务端已清除 session） -->
+  <div id="thankYouOverlay" role="dialog" aria-modal="true" aria-labelledby="thankYouTitle">
+    <div class="card shadow-lg text-center" style="max-width: 420px; width: 100%;">
+      <div class="card-body p-4 p-md-5">
+        <p class="mb-3"><span class="badge text-bg-success rounded-pill px-3 py-2">已提交</span></p>
+        <h2 id="thankYouTitle" class="h4 mb-3">感谢您的反馈</h2>
+        <p class="text-muted mb-0">
+          <span id="countdownSec">4</span> 秒后自动返回<strong>信息填写</strong>页面…
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      'use strict';
+      var REDIRECT_SECONDS = 4;
+
+      var form = document.getElementById('feedbackForm');
+      var alertBox = document.getElementById('fbAlert');
+      var btn = document.getElementById('btnFb');
+      var mainContent = document.getElementById('mainContent');
+      var overlay = document.getElementById('thankYouOverlay');
+      var secEl = document.getElementById('countdownSec');
+
+      function showAlert(kind, msg) {
+        alertBox.className = 'alert alert-' + kind;
+        alertBox.textContent = msg;
+        alertBox.classList.remove('d-none');
+      }
+
+      function startThankYouRedirect() {
+        mainContent.classList.add('d-none');
+        overlay.classList.add('show');
+        var left = REDIRECT_SECONDS;
+        secEl.textContent = String(left);
+        var tid = setInterval(function () {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(tid);
+            window.location.href = '/';
+            return;
+          }
+          secEl.textContent = String(left);
+        }, 1000);
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        alertBox.classList.add('d-none');
+
+        var ra = form.querySelector('input[name="radio_a"]:checked');
+        var rb = form.querySelector('input[name="radio_b"]:checked');
+        var text = document.getElementById('text_body').value.trim();
+        if (!ra || !rb) {
+          form.classList.add('was-validated');
+          showAlert('warning', '请完成所有单选题。');
+          return;
+        }
+        if (text.length < 4) {
+          form.classList.add('was-validated');
+          showAlert('warning', '文本反馈请至少输入 4 个字符。');
+          return;
+        }
+
+        var multi = [];
+        form.querySelectorAll('input[name="multi"]:checked').forEach(function (el) {
+          multi.push(parseInt(el.value, 10));
+        });
+
+        btn.disabled = true;
+        btn.textContent = '提交中…';
+        try {
+          var res = await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              radio_a: parseInt(ra.value, 10),
+              radio_b: parseInt(rb.value, 10),
+              multiselect: multi,
+              text: text
+            })
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || ('HTTP ' + res.status));
+          }
+          form.reset();
+          form.classList.remove('was-validated');
+          startThankYouRedirect();
+        } catch (err) {
+          showAlert('danger', '提交失败：' + (err.message || String(err)));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '提交反馈';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

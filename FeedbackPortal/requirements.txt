@@ -1,0 +1,6 @@
+# 双门户反馈收集系统 — 运行时依赖（无 LLM）
+# 与 pyproject.toml 对齐；Docker 内另需 pip install -e .（依赖 setuptools）
+Flask>=3.0,<4
+flask-cors>=4.0,<5
+Flask-SQLAlchemy>=3.1,<4
+setuptools>=61

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-labelledby="t">
+  <title id="t">Feedback page banner placeholder</title>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e9ecef"/>
+      <stop offset="50%" style="stop-color:#dee2e6"/>
+      <stop offset="100%" style="stop-color:#ced4da"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="400" fill="url(#g)"/>
+  <rect x="40" y="40" width="1120" height="320" rx="12" fill="#fff" fill-opacity="0.55" stroke="#adb5bd" stroke-width="2"/>
+  <text x="600" y="195" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="36" fill="#495057" font-weight="600">Banner placeholder</text>
+  <text x="600" y="250" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" fill="#6c757d">Replace files under static/img/banners/</text>
+</svg>

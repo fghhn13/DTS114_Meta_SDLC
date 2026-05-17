@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>业务反馈 — 个人信息</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+  <div class="container py-5" style="max-width: 640px;">
+    <!-- LLM_SLOT:PORTAL_HOME_COPY -->
+<h1 class="h3 mb-4 text-center">第一食堂服务反馈</h1>
+<p class="text-muted small text-center mb-4">步骤 1/2：请填写基本信息后进入反馈问卷。</p>
+<!-- /LLM_SLOT:PORTAL_HOME_COPY -->
+
+    <div id="homeAlert" class="alert d-none" role="alert"></div>
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">个人信息填写</div>
+      <div class="card-body">
+        <form id="profileForm" novalidate>
+          <div class="mb-3">
+            <label for="full_name" class="form-label">姓名 <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="full_name" name="full_name" required maxlength="120"
+                   placeholder="请输入真实姓名或称呼">
+            <div class="invalid-feedback">请填写姓名。</div>
+          </div>
+          <div class="mb-3">
+            <label for="phone" class="form-label">手机号</label>
+            <input type="tel" class="form-control" id="phone" name="phone" maxlength="32" placeholder="选填">
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">邮箱</label>
+            <input type="email" class="form-control" id="email" name="email" maxlength="255" placeholder="选填">
+            <div class="form-text">手机号与邮箱至少填写一项。</div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" id="btnSubmit">提交并进入反馈页</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+  <script>
+    (function () {
+      'use strict';
+      const form = document.getElementById('profileForm');
+      const alertBox = document.getElementById('homeAlert');
+      const btn = document.getElementById('btnSubmit');
+
+      function showAlert(kind, msg) {
+        alertBox.className = 'alert alert-' + kind;
+        alertBox.textContent = msg;
+        alertBox.classList.remove('d-none');
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        alertBox.classList.add('d-none');
+        const name = document.getElementById('full_name').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+
+        if (!name) {
+          form.classList.add('was-validated');
+          return;
+        }
+        if (!phone && !email) {
+          showAlert('warning', '请至少填写手机号或邮箱中的一项。');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = '提交中…';
+        try {
+          const res = await fetch('/api/profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ full_name: name, phone: phone, email: email })
+          });
+          const data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || ('HTTP ' + res.status));
+          }
+          window.location.href = data.redirect || '/feedback';
+        } catch (err) {
+          showAlert('danger', '提交失败：' + (err.message || String(err)));
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '提交并进入反馈页';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# llm_builder 可选依赖：图像 Mock 下载（未安装时自动降级 urllib）
+requests>=2.31,<3
+# Chat / Images 走 OpenAI 官方 Python SDK（兼容 APIFree 等网关）
+openai>=1.40,<2

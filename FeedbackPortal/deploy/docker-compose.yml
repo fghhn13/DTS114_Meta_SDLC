@@ -1,0 +1,14 @@
+# 双门户业务反馈收集 — Compose（SQLite 持久化到项目根 instance/）
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "${FEEDBACK_HOST_PORT:-5010}:5010"
+    volumes:
+      - ../instance:/srv/instance
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-admin}

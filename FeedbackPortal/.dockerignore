@@ -1,0 +1,12 @@
+__pycache__
+*.py[cod]
+.venv
+venv
+.env
+instance/*.db-journal
+.git
+.pytest_cache
+tests/__pycache__
+*.egg-info
+.cursor
+docs

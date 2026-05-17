@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "target_root": "../FeedbackPortal_Skeleton",
+  "project_name": "library-feedback",
+  "default_port": 5010,
+  "steps": [
+    {
+      "modifier": "docker",
+      "project_name": "library-feedback",
+      "port": 5010
+    },
+    {
+      "modifier": "image",
+      "image_prompt": "soft abstract library interior banner wide",
+      "save_path": "static/img/banners/feedback-banner.jpg"
+    },
+    {
+      "modifier": "html",
+      "path": "templates/public_home.html",
+      "slot": "PORTAL_HOME_COPY",
+      "content": "<h1 class=\"h3 mb-4 text-center\">大学图书馆意见系统</h1>\n<p class=\"text-muted small text-center mb-4\">\n  步骤 1/2：请填写联系方式后进入馆内体验反馈问卷。\n</p>"
+    },
+    {
+      "modifier": "html",
+      "path": "templates/public_feedback.html",
+      "slot": "FEEDBACK_BANNER",
+      "content": "    <div class=\"feedback-banner-wrap mb-3 shadow-sm\" aria-busy=\"true\" id=\"feedbackBannerWrap\">\n      <img id=\"feedbackBannerImg\" class=\"feedback-banner-img\"\n        src=\"{{ url_for('static', filename='img/banners/feedback-banner.jpg') }}\"\n        alt=\"反馈页横幅\" width=\"1200\" height=\"400\" loading=\"eager\" decoding=\"async\">\n      <div class=\"feedback-banner-loading\" id=\"feedbackBannerLoading\">图片加载中…</div>\n    </div>"
+    },
+    {
+      "modifier": "html",
+      "path": "templates/public_feedback.html",
+      "slot": "FEEDBACK_PAGE_HEADER",
+      "content": "<h1 class=\"h3 mb-2\">馆内体验反馈</h1>\n<p class=\"text-muted small mb-4\">步骤 2/2：题目与后台统计字段对应，请如实填写。</p>"
+    },
+    {
+      "modifier": "html",
+      "path": "templates/public_feedback.html",
+      "slot": "FEEDBACK_FORM_BLOCKS",
+      "content": "      <input type=\"hidden\" id=\"feedbackActiveBlocks\" value=\"radio_a,radio_b,multiselect,text\">\n      <div class=\"card shadow-sm mb-3\"><div class=\"card-body\"><p class=\"small text-muted mb-0\">（由 config 注入完整题型区块）</p></div></div>"
+    },
+    {
+      "modifier": "python",
+      "path": "app.py",
+      "slot": "LABELS_BLOCK",
+      "constants": {
+        "LABELS_RADIO_A": ["是", "否"],
+        "LABELS_RADIO_B": ["非常满意", "比较满意", "一般", "差"],
+        "LABELS_MULTI": ["自习环境", "借阅服务", "占座管理", "数字资源", "其它"]
+      }
+    },
+    {
+      "modifier": "js",
+      "path": "static/js/admin/charts/chart-kit.js",
+      "slot": "CHART_FALLBACK_STRINGS",
+      "content": "    var a = safeBlock(s.radio_a, '是否遇到占座？');\n    var b = safeBlock(s.radio_b, '满意度');\n    var m = safeBlock(s.multiselect, '关注维度');"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feedback-portal"
+version = "0.1.0"
+description = "Dual-portal business feedback collection (Flask)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "Flask>=3.0,<4",
+    "flask-cors>=4.0,<5",
+    "Flask-SQLAlchemy>=3.1,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "flake8>=7.0"]
+
+[tool.setuptools]
+packages = ["feedback_portal", "pkg", "configs"]
+
+[tool.setuptools.package-dir]
+"feedback_portal" = "src/feedback_portal"
+"pkg" = "pkg"
+"configs" = "configs"

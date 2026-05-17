@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>内部管理 — 统计看板</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .d-none { display: none !important; }
+    /*
+      Chart.js 置于 Bootstrap flex 栅格时，若行使用默认等高拉伸，卡片高度会随邻列变化，
+      触发画布反复 resize，表现为卡片/图表缩放抖动。固定图表容器高度 + 行顶对齐可缓解。
+    */
+    #dashRoot { overflow-x: hidden; }
+    #dashRoot .row.fp-dash-row { align-items: flex-start; }
+    .fp-chart-host {
+      position: relative;
+      width: 100%;
+      height: 260px;
+      min-height: 220px;
+      max-height: 320px;
+      overflow: hidden;
+    }
+    /* 横向条形图：高度由脚本按条数计算，取消默认 max-height 以免裁切 */
+    .fp-chart-host.fp-chart-host--hbar {
+      max-height: none;
+    }
+  </style>
+  <!--
+    管理看板脚本策略：不使用 importmap / ES Module，改为按顺序加载经典脚本。
+    原因：部分环境（旧浏览器、企业代理、Docker 宿主浏览器）对 ES Module + import map 支持差，
+    会导致整页逻辑不执行。Chart.js 改为点击加载时动态获取，避免 CDN 阻塞页面打开。
+  -->
+</head>
+<body class="bg-light">
+  {% set admin_full_url = url_for('admin_dashboard', _external=True) %}
+  <div class="container-fluid py-4">
+    <h1 class="h3 mb-1">双门户 · 后台管理门户</h1>
+    <p class="text-muted small mb-4">
+      访问地址：<a href="{{ admin_full_url }}"><code>{{ admin_full_url }}</code></a>（本地 Docker 默认一般为
+      <code>http://127.0.0.1:5010/internal/admin</code>）。请输入与 <code>ADMIN_TOKEN</code> 一致的令牌
+      （Compose 未改时多为 <code>change-me-admin</code>），再点击「加载统计数据」。
+    </p>
+
+    <div id="chartLibError" class="alert alert-warning d-none" role="alert"></div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body row g-2 align-items-end">
+        <div class="col-md-8">
+          <label for="adminToken" class="form-label">Admin Token</label>
+          <input type="password" class="form-control" id="adminToken" autocomplete="off"
+                 placeholder="仅 ASCII：字母数字标点；勿含中文（与 .env 中 ADMIN_TOKEN 一致）">
+        </div>
+        <div class="col-md-4">
+          <button type="button" class="btn btn-primary w-100" id="btnLoad">加载统计数据</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dashAlert" class="alert d-none" role="alert"></div>
+    <div id="dashRoot"></div>
+  </div>
+
+  <!-- 图表子模块、调度器、页面编排（顺序不可乱）；Chart.js 由 admin-dashboard.js 按需加载。 -->
+  <script defer src="{{ url_for('static', filename='js/admin/charts/radio-pie.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/admin/charts/radio-b-bar.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/admin/charts/multiselect-bar.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/admin/charts/text-summary.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/admin/charts/chart-kit.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='js/admin/admin-dashboard.js') }}"></script>
+  <script>
+    (function () {
+      var adminFullUrl = {{ admin_full_url|tojson }};
+      if (window.location.protocol === 'file:') {
+        var el = document.getElementById('dashAlert');
+        el.className = 'alert alert-warning';
+        el.textContent =
+          '该文件是 Flask 模板，不能直接双击打开。请先启动应用，再访问 ' + adminFullUrl + '。';
+      }
+    })();
+  </script>
+</body>
+</html>

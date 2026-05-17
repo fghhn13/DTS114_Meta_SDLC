@@ -1,0 +1,30 @@
+# 仓库根 LLM / 网关密钥（见 .env.example）
+.env
+
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+*.log
+
+# App 下 Docker Compose 本地端口等
+App/.env
+
+# 双门户反馈系统：本地 SQLite 与 compose 环境文件
+FeedbackPortal/instance/
+FeedbackPortal/.env
+FeedbackPortal_Skeleton/.env
+
+# llm_builder：交互规划器生成的施工图（含业务文案，勿提交）
+llm_builder/config.json
+
+# Notebook 演示：按时间戳落盘的构建产物（config + 脚手架副本）
+/result/*
+!/result/.gitkeep
+
+# Python 测试与打包缓存
+.pytest_cache/
+*.egg-info/
+*.db

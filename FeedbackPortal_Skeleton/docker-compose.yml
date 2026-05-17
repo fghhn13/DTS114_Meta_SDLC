@@ -1,0 +1,17 @@
+# FeedbackPortal_Lite — SQLite 持久化；横幅图目录可热替换（无需重建镜像）
+# 使用：在本目录执行  docker compose up --build
+# 仅换横幅图：把文件放进 ./static/img/banners/ 后  docker compose up -d  或重启 web 容器即可
+
+services:
+  portal-9f5b3cafee:
+    build: .
+    ports:
+      - "${FEEDBACK_HOST_PORT:-5010}:5010"
+    volumes:
+      - ./instance:/app/instance
+      # 与模板中 url_for('static', filename='img/banners/...') 对应；宿主机改图即生效
+      - ./static/img/banners:/app/static/img/banners
+    environment:
+      FLASK_DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-admin}
