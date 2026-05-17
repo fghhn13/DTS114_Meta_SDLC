@@ -11,7 +11,7 @@ $PortalRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $PortalRoot
 
 if (-not $env:ADMIN_TOKEN) {
-    $env:ADMIN_TOKEN = "change-me-admin"
+    $env:ADMIN_TOKEN = "change-me-admin-token-ascii-only"
 }
 if (-not $env:SECRET_KEY) {
     $env:SECRET_KEY = "dev-secret-change-me"

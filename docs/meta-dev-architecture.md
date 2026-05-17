@@ -9,7 +9,7 @@
 | 项目 | 说明 |
 |------|------|
 | Notebook | `FGHN_AI_Meta_Dev.ipynb` |
-| 工作目录约定 | 首格通过 `dev_toolbox.py` 定位仓库根 `blueeprint_web`，并 `os.chdir(ROOT)` |
+| 工作目录约定 | 首格通过 `dev_toolbox.py` 定位仓库根 `Survey_Feedback_SDLC`，并 `os.chdir(ROOT)` |
 | 设计角色 | 编排演示：不重写业务逻辑，只调用 `dev_toolbox`、`llm_builder`、子进程 `runner` |
 
 ---

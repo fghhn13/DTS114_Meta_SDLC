@@ -9,13 +9,15 @@ __pycache__/
 venv/
 *.log
 
-# App 下 Docker Compose 本地端口等
-App/.env
-
 # 双门户反馈系统：本地 SQLite 与 compose 环境文件
 FeedbackPortal/instance/
 FeedbackPortal/.env
+FeedbackPortal_Lite/.env
+FeedbackPortal_Lite/instance/
 FeedbackPortal_Skeleton/.env
+
+# Jupyter
+.ipynb_checkpoints/
 
 # llm_builder：交互规划器生成的施工图（含业务文案，勿提交）
 llm_builder/config.json

@@ -2,7 +2,7 @@
 """
 快速检测仓库根目录 ``.env`` + 环境变量中的 LLM 配置能否连通（OpenAI 兼容 Chat）。
 
-用法（在 ``blueeprint_web`` 目录下）::
+用法（在 ``Survey_Feedback_SDLC`` 仓库根目录下）::
 
     python test_llm_env.py
 

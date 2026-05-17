@@ -28,4 +28,4 @@ class Config:
         _default_sqlite_uri(),
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "change-me-admin")
+    ADMIN_TOKEN = os.environ.get("ADMIN_TOKEN", "change-me-admin-token-ascii-only")

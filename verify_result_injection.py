@@ -10,7 +10,7 @@ content / constants / image_prompt**，它们由 ``RequirementContext`` 确定�
 因此 LLM 在草案里改写的标题/段落若未同步到 ``ctx``，**不会**出现在结果站里。
 本脚本不调用外网，只比对「config ↔ 磁盘上的副本」。
 
-用法（仓库根 ``blueeprint_web``）::
+用法（仓库根 ``Survey_Feedback_SDLC``）::
 
     python verify_result_injection.py
     python verify_result_injection.py --dir result/20260515_093611
@@ -29,7 +29,7 @@ def _repo_root() -> Path:
     here = Path(__file__).resolve().parent
     if (here / "dev_toolbox.py").is_file():
         return here
-    raise RuntimeError("请在 blueeprint_web 根目录运行本脚本")
+    raise RuntimeError("请在 Survey_Feedback_SDLC 仓库根目录运行本脚本")
 
 
 def _pick_config_path(repo: Path, explicit: str | None) -> Path:

@@ -1,6 +1,6 @@
 # FeedbackPortal 项目结构说明
 
-本文档描述仓库内 **`FeedbackPortal/`** 子项目的目录布局与职责划分。该子项目为双门户业务反馈收集系统（Flask + SQLite + 管理端统计图表），与根目录下的 **`App/`** 脚手架相互独立。
+本文档描述仓库内 **`FeedbackPortal/`** 子项目的目录布局与职责划分。该子项目为双门户业务反馈收集系统（Flask + SQLite + 管理端统计图表），与 [`FeedbackPortal_Skeleton/`](../FeedbackPortal_Skeleton/)（LLM 注入脚手架）及 [`FeedbackPortal_Lite/`](../FeedbackPortal_Lite/)（扁平原型）相互独立。
 
 更细的分层与请求流见子项目内 [`FeedbackPortal/docs/architecture.md`](../FeedbackPortal/docs/architecture.md)；运行方式见 [`FeedbackPortal/README.md`](../FeedbackPortal/README.md)。
 
@@ -76,7 +76,7 @@ FeedbackPortal/
 
 | 路径 | 说明 |
 |------|------|
-| `App/` | 另一套示例/脚手架，不替换 `FeedbackPortal`。 |
+| `App/`（已移除） | 迁移前历史示例脚手架；现由 Skeleton + `FeedbackPortal` 承担对应角色。 |
 | 本文件 `docs/feedback-portal-structure.md` | 站在**仓库根**视角说明 `FeedbackPortal` 结构，便于课程或协作时快速定位。 |
 
 ## 同仓库内的 Lite / Skeleton / llm_builder

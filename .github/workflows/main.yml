@@ -1,16 +1,15 @@
-# GitHub Actions：在推送到 main 时安装依赖并对 App 内后端做 flake8 检查
+# GitHub Actions：元开发链路（llm_builder + dev_toolbox + 离线校验）
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
 
 jobs:
-  lint:
+  meta-dev:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: App
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,10 +19,24 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: App/requirements.txt
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install flake8
 
-      - name: Run flake8
-        run: flake8 app.py
+      - name: flake8 llm_builder
+        run: flake8 llm_builder --exclude=__pycache__
+
+      - name: Skeleton slot health check
+        run: python dev_toolbox.py check
+
+      - name: Mock inject (test_builder)
+        run: python llm_builder/test_builder.py
+
+      - name: Apply example config to Skeleton
+        run: python -m llm_builder.runner --config llm_builder/config.example.json
+
+      - name: Verify config vs injected Skeleton
+        run: python verify_result_injection.py --config llm_builder/config.example.json

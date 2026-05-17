@@ -2,7 +2,7 @@
 """
 根据 JSON 配置文件批量调用 html / python / js / image / docker 等步骤。
 
-用法（在仓库根目录 blueeprint_web）::
+用法（在仓库根目录 Survey_Feedback_SDLC）::
 
     python -m llm_builder.runner --config llm_builder/config.example.json
 """

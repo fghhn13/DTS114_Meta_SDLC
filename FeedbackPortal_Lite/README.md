@@ -24,7 +24,7 @@
 在**本目录**执行：
 
 ```powershell
-cd F:\learning\TC_2026\DTS114\lab\blueeprint_web\FeedbackPortal_Lite
+cd FeedbackPortal_Lite
 copy .env.example .env
 # 编辑 .env：至少修改 SECRET_KEY、ADMIN_TOKEN（务必仅使用 ASCII，勿在令牌中使用中文）
 docker compose up --build
@@ -50,11 +50,11 @@ docker compose up --build
 ## 本地开发（无 Docker）
 
 ```powershell
-cd F:\learning\TC_2026\DTS114\lab\blueeprint_web\FeedbackPortal_Lite
+cd FeedbackPortal_Lite
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:ADMIN_TOKEN="change-me-admin"
+$env:ADMIN_TOKEN="change-me-admin-token-ascii-only"
 python app.py
 ```
 

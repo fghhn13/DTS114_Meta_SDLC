@@ -234,7 +234,7 @@ def cmd_check(_args: argparse.Namespace) -> int:
 
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        description="blueeprint_web 开发者工具箱（标准库-only）",
+        description="Survey_Feedback_SDLC 开发者工具箱（标准库-only）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="示例:\n  python dev_toolbox.py reset\n  python dev_toolbox.py check\n",
     )

@@ -45,7 +45,7 @@ _ENV_PATH = _REPO_ROOT / ".env"
 
 
 def repo_root() -> Path:
-    """``blueeprint_web`` 根目录（含 ``.env`` 与 ``llm_builder/``）。"""
+    """仓库根目录（含 ``.env`` 与 ``llm_builder/``）。"""
     return _REPO_ROOT
 
 

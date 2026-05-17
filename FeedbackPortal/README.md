@@ -7,7 +7,7 @@
 ## 一键启动（Docker）
 
 ```powershell
-cd F:\learning\TC_2026\DTS114\lab\blueeprint_web\FeedbackPortal
+cd FeedbackPortal
 copy .env.example .env
 # 编辑 .env，至少修改 ADMIN_TOKEN 与 SECRET_KEY（**务必仅使用 ASCII 字符**，
 # 勿在令牌里写中文；否则管理页 fetch 会因请求头编码限制失败）
@@ -23,7 +23,7 @@ docker compose -f deploy/docker-compose.yml up --build
 
 1. 打开首页，填写姓名 +（手机或邮箱至少一项）→ 提交 → 自动进入 `/feedback`。
 2. 完成四类题型后点击「提交反馈」→ 页面中部显示感谢提示，约 4 秒后自动返回首页填写信息；若需再次反馈，请重新填写个人信息。
-3. 打开后台管理：<http://127.0.0.1:5010/internal/admin>，输入与 `.env` / compose 中一致的 **ADMIN_TOKEN**（若未自定义，Compose 默认多为 `change-me-admin`；**须为纯 ASCII**，勿含中文，否则浏览器无法在请求头里发送），点击「加载统计数据」。
+3. 打开后台管理：<http://127.0.0.1:5010/internal/admin>，输入与 `.env` / compose 中一致的 **ADMIN_TOKEN**（若未自定义，默认与 `.env.example` 一致：`change-me-admin-token-ascii-only`；**须为纯 ASCII**，勿含中文，否则浏览器无法在请求头里发送），点击「加载统计数据」。
 4. 应看到：单选 A 饼图、单选 B 柱状图、多选横向条形图、文本摘要列表。
 
 未携带正确 Token 请求 `GET /api/admin/stats` 将返回 **401**。
@@ -33,7 +33,7 @@ docker compose -f deploy/docker-compose.yml up --build
 ## 本地开发（无 Docker）
 
 ```powershell
-cd F:\learning\TC_2026\DTS114\lab\blueeprint_web\FeedbackPortal
+cd FeedbackPortal
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev]"
@@ -61,7 +61,7 @@ python -m app
 示例：
 
 ```powershell
-cd F:\learning\TC_2026\DTS114\lab\blueeprint_web\FeedbackPortal
+cd FeedbackPortal
 pip install -e .
 .\scripts\run-dev.ps1
 # 另开终端
@@ -76,6 +76,12 @@ python scripts\smoke_test.py
 | POST | `/api/feedback` | JSON：`radio_a`(0/1), `radio_b`(0–3), `multiselect`([]), `text` |
 | GET | `/api/admin/stats` | Header：`Authorization: Bearer <ADMIN_TOKEN>` |
 
-## 与仓库内 `App/` 的关系
+## 与仓库内 Skeleton / Lite 的关系
 
-本目录 **`FeedbackPortal/`** 与根目录下 **`App/`** 脚手架相互独立，互不覆盖。
+| 目录 | 说明 |
+|------|------|
+| [`FeedbackPortal_Skeleton/`](../FeedbackPortal_Skeleton/) | Notebook / `llm_builder` 注入用的带插槽脚手架 |
+| [`FeedbackPortal_Lite/`](../FeedbackPortal_Lite/) | 单文件扁平原型，便于对照阅读 |
+| **`FeedbackPortal/`**（本目录） | 分层完整版 + pytest，与 Skeleton 业务对齐、结构不同 |
+
+历史仓库曾含根目录 **`App/`** 示例脚手架；迁移后已由 Skeleton + 本目录取代，不再维护 `App/`。

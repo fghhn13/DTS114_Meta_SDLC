@@ -45,7 +45,8 @@ docker compose up
 | `FeedbackPortal_Lite/` | 单文件扁平原型（Skeleton 文档对照） | 否（文档引用） |
 | `FeedbackPortal/` | 分层完整版 + pytest | 否（扩展/对照） |
 | `docs/` | 课程说明、插槽契约、架构副本 | 人工阅读 |
-| `scripts/` | Docker 回滚、外部测试等辅助脚本 | 可选 |
+| `scripts/` | Docker 回滚、Skeleton 外部冒烟（`test_app_external.py`，默认端口 5010） | 可选 |
+| `fixtures/ci_smoke/` | CI 所用 `config.example.json` + runner 说明 | CI 参考 |
 | `result/` | 每轮构建产物（`config.json` + 已注入脚手架副本） | 运行时生成，不提交 |
 
 ## 校验命令
@@ -55,7 +56,18 @@ python test_llm_env.py
 python dev_toolbox.py check
 python verify_result_injection.py
 python verify_result_injection.py --dir result/<时间戳>
+python scripts/test_app_external.py --skip-http
 ```
+
+## 各子目录依赖安装
+
+| 目录 | 安装命令 |
+|------|----------|
+| 仓库根（Notebook / llm_builder） | `pip install -r requirements.txt` |
+| `FeedbackPortal/` | `pip install -e ".[dev]"` |
+| `FeedbackPortal_Skeleton/` / `FeedbackPortal_Lite/` | `pip install -r requirements.txt` |
+
+CI（`.github/workflows/main.yml`）仅覆盖元开发链路：`flake8 llm_builder`、`dev_toolbox check`、`test_builder`、示例 config 注入与 `verify_result_injection`。
 
 ## 命令行等价入口
 

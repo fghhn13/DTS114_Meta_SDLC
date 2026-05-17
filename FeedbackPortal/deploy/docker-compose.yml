@@ -11,4 +11,4 @@ services:
       - ../instance:/srv/instance
     environment:
       SECRET_KEY: ${SECRET_KEY:-dev-secret-change-me}
-      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-admin}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-change-me-admin-token-ascii-only}
